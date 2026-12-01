@@ -1,0 +1,13 @@
+{
+  "source": "Category shares of the 292 attention-specific faults among 555 real-world attention faults in Jahan et al., Why Attention Fails: A Taxonomy of Faults in Attention-Based Neural Networks, ICSE 2026",
+  "n_faults": 292,
+  "shares": {
+    "masking": 0.250,
+    "qkv": 0.219,
+    "kernel": 0.185,
+    "score": 0.130,
+    "positional": 0.116,
+    "kv_cache": 0.079,
+    "variant": 0.021
+  }
+}

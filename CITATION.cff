@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "DEFault++: Hierarchical Fault Detection and Diagnosis for Transformer Architectures"
+authors:
+  - family-names: Jahan
+    given-names: Sigma
+  - family-names: Rajput
+    given-names: Saurabhsingh
+  - family-names: Sharma
+    given-names: Tushar
+  - family-names: Rahman
+    given-names: Mohammad Masudur
+type: software
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/SigmaJahan/DEFaultpp"
+keywords:
+  - transformer
+  - fault diagnosis
+  - fault detection
+  - mutation testing
+  - deep learning debugging

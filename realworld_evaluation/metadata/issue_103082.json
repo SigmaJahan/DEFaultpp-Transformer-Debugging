@@ -1,0 +1,33 @@
+{
+  "issue_id": 103082,
+  "short_name": "pytorch#103082",
+  "title": "Ambiguity in causal mask in scaled_dot_product_attention",
+  "issue_url": "https://github.com/pytorch/pytorch/issues/103082",
+  "source_repo": "pytorch/pytorch",
+  "source_component": "scaled_dot_product_attention causal mask construction",
+  "issue_summary": "PyTorch SDPA used a left-anchored lower-triangular causal mask even when query length and key length differed, which is the cached decoding case.",
+  "root_cause": {
+    "summary": "The causal mask was defined as tril(L, S) without offsetting query positions relative to the already cached key/value prefix.",
+    "basis": "issue report"
+  },
+  "symptom": "A cached query can attend to too little history, and the first query in the continuation may see only one key when it should see the full prefix.",
+  "defaultpp_category": "masking",
+  "defaultpp_root_cause": "dynamic_mask",
+  "local_reproduction": {
+    "case_file": "realworld_evaluation/cases/issue_103082_sdpa_causal_lneqs.py",
+    "runner_slug": "issue_103082_sdpa_causal_lneqs",
+    "dataset": "synthetic q/k/v tensors",
+    "mapping": "The local case builds the buggy left-anchored mask and the corrected offset mask for L != S, then shows the difference in allowed history and output."
+  },
+  "issue_contract": {
+    "trigger": "Run cached decoding with query length L smaller than key length S.",
+    "mechanism": "The buggy path builds the causal mask without offsetting query positions into the cached prefix.",
+    "observable_symptom": "The continuation query sees the wrong history and output values change."
+  },
+  "reproduction_scope": {
+    "definitions_ref": "realworld_evaluation/REPRODUCTION_SCOPE.md",
+    "mechanism_level_claim": "This case reproduces the causal-mask offset error when query length differs from key length during cached decoding.",
+    "issue_level_observable_claim": "This case reproduces the issue-observable symptom that cached queries see the wrong causal history and produce wrong outputs.",
+    "exact_historical_replay": false
+  }
+}

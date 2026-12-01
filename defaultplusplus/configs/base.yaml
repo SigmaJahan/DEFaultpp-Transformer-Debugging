@@ -1,0 +1,41 @@
+data:
+  # Paths are resolved from the repository root.
+  data_dir: data
+  encoder_csv: data/encoder_dataset.csv
+  decoder_csv: data/decoder_dataset.csv
+
+cv:
+  n_splits: 5          # outer folds
+  n_inner_folds: 5     # inner StratifiedGroupKFold folds for model selection
+  seed: 42
+  # The grouping unit is the model-task pair.
+  group_key: [model_name, dataset_name]
+
+model:
+  group_hidden_dim: 32      # h in the per-group encoder
+  embedding_dim: 64         # e in the projection layer
+  n_message_passing: 3      # rounds of FPG message passing
+  dropout: 0.1
+  temperature: 0.1          # tau of the contrastive term
+  proto_temperature: 0.1    # tau_p of the prototype-matching term
+
+training:
+  epochs: 150               # upper bound, early stopping on the validation split
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+  patience: 20              # epochs without improvement before stopping
+  # Hierarchical loss weights:
+  #   L = L_detect + alpha*L_cat + lambda_rc*L_rc + L_sep
+  #   L_sep = beta*L_ctr + gamma*L_pm
+  alpha: 1.0          # weight on category cross-entropy
+  lambda_rc: 1.0      # weight on root-cause cross-entropy
+  beta: 0.5           # weight on contrastive term inside L_sep
+  gamma: 0.3          # weight on prototype-matching term inside L_sep
+  # Inner-loop grid search. Every listed value is tried and the best mean
+  # inner-CV score is kept. Only the number of message-passing rounds is
+  # searched, so the other values stay fixed.
+  hparam_grid:
+    n_message_passing: [1, 2, 3, 4, 5]
+
+seed: 42

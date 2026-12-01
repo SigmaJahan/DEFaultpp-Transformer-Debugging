@@ -1,0 +1,37 @@
+{
+  "issue_id": 37574,
+  "short_name": "transformers#37574",
+  "title": "Wrong KV cache update for sliding-window attention layers when total sequence length reaches window size",
+  "issue_url": "https://github.com/huggingface/transformers/issues/37574",
+  "source_repo": "huggingface/transformers",
+  "source_component": "src/transformers/cache_utils.py",
+  "issue_summary": "Sliding-window cache maintenance dropped an element too early when the total sequence length hit the window size exactly, corrupting the boundary case.",
+  "root_cause": {
+    "summary": "The cache update condition rolled the window one step too early at the exact window boundary.",
+    "basis": "issue report and linked fix PR"
+  },
+  "symptom": "At the first full window, the oldest token is discarded before it should be, so the cache content is wrong even before the sequence exceeds the window.",
+  "defaultpp_category": "kv_cache",
+  "defaultpp_root_cause": "cache_invalidation",
+  "upstream_fix": {
+    "pr_url": "https://github.com/huggingface/transformers/pull/38046",
+    "merge_commit": "aaed2f557718b7b762a88bd0fd700cfca9851193"
+  },
+  "local_reproduction": {
+    "case_file": "realworld_evaluation/cases/issue_37574_swa_cache_roll.py",
+    "runner_slug": "issue_37574_swa_cache_roll",
+    "dataset": "synthetic token stream",
+    "mapping": "The local case isolates the boundary update rule and shows that the buggy branch drops the oldest token when the cache merely reaches the window size instead of exceeding it."
+  },
+  "issue_contract": {
+    "trigger": "Update a sliding-window cache at the first step where the cache exactly reaches the window size.",
+    "mechanism": "The buggy path rolls the cache one step too early at the exact boundary.",
+    "observable_symptom": "The oldest token is dropped too soon and the boundary cache contents are wrong."
+  },
+  "reproduction_scope": {
+    "definitions_ref": "realworld_evaluation/REPRODUCTION_SCOPE.md",
+    "mechanism_level_claim": "This case reproduces the early rolling condition in sliding-window cache maintenance.",
+    "issue_level_observable_claim": "This case reproduces the reported symptom that the cache contents are wrong exactly at the first full-window boundary.",
+    "exact_historical_replay": false
+  }
+}

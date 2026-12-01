@@ -1,0 +1,33 @@
+{
+  "issue_id": 20,
+  "short_name": "nsa-pytorch#20",
+  "title": "Model forward with cache giving incorrect logits",
+  "issue_url": "https://github.com/lucidrains/native-sparse-attention-pytorch/issues/20",
+  "source_repo": "lucidrains/native-sparse-attention-pytorch",
+  "source_component": "Transformer forward cache path",
+  "issue_summary": "The sparse-attention transformer produced different logits when run incrementally with cache versus recomputing the same prefix from scratch.",
+  "root_cause": {
+    "summary": "The cached incremental forward path left the current token out of the sparse attention context, so last-step logits differed from a full forward pass over the same prefix.",
+    "basis": "issue report"
+  },
+  "symptom": "Last-step logits from cached decoding diverge from full forward logits for the same token prefix.",
+  "defaultpp_category": "kv_cache",
+  "defaultpp_root_cause": "update_synchronization",
+  "local_reproduction": {
+    "case_file": "realworld_evaluation/cases/issue_20_sparse_cache_logits.py",
+    "runner_slug": "issue_20_sparse_cache_logits",
+    "dataset": "synthetic token ids",
+    "mapping": "The local case uses a small sliding-window causal attention and makes the buggy incremental path omit the current token from the context, reproducing the cached-vs-full logit divergence reported in the issue."
+  },
+  "issue_contract": {
+    "trigger": "Run incremental sparse decoding with a cache and compare it against full-sequence decoding.",
+    "mechanism": "The buggy cache path omits the current token from the sparse attention context.",
+    "observable_symptom": "Last-step cached logits differ from full forward logits."
+  },
+  "reproduction_scope": {
+    "definitions_ref": "realworld_evaluation/REPRODUCTION_SCOPE.md",
+    "mechanism_level_claim": "This case reproduces a cache-path inconsistency in incremental sparse decoding.",
+    "issue_level_observable_claim": "This case reproduces the reported symptom that cached logits differ from full forward logits.",
+    "exact_historical_replay": false
+  }
+}

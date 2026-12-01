@@ -1,0 +1,24 @@
+{
+  "S1": {
+    "correct_option": "Fix the causal mask for cached decoding. Rebuild the mask so it uses the correct positions for both the new token (query) and the stored tokens (keys) at each step. The causal mask controls which tokens the model is allowed to look at.",
+    "accepted_other_answers": [
+      "Rebuild the cached causal masking logic using the true query and key positions at each generation step."
+    ]
+  },
+  "S2": {
+    "correct_option": "Fix position distances for cached decoding. Recalculate how far apart tokens are using their true positions in the sequence, rather than stale positions stored in the cache.",
+    "accepted_other_answers": [
+      "Recompute relative position distances from the true token positions when cached generation is active."
+    ]
+  },
+  "S3": {
+    "correct_option": "Write the current token into the cache first. Save the current token's key-value vectors into the stored state before computing attention and prediction scores, so the model can attend to all tokens including the current one.",
+    "accepted_other_answers": []
+  },
+  "S4": {
+    "correct_option": "Fix the layer-selection condition. Correct the logic that decides which layers use local attention so it matches the intended configuration.",
+    "accepted_other_answers": [
+      "Correct the layer-selection condition so the local attention mode is applied to the intended layers."
+    ]
+  }
+}

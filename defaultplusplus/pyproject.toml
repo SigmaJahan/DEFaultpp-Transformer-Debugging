@@ -1,0 +1,128 @@
+# Packaging configuration for DEFault++ (PEP 517 and PEP 621).
+
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# ── Project metadata (PEP 621) ───────────────────────────────────────────
+[project]
+name = "defaultplusplus"
+description = "DEFault++: hierarchical fault detection and diagnosis for transformer architectures"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Sigma Jahan", email = "sigma.jahan1@gmail.com" },
+]
+maintainers = [
+    { name = "Sigma Jahan", email = "sigma.jahan1@gmail.com" },
+]
+keywords = [
+    "transformers",
+    "fault-diagnosis",
+    "fault-detection",
+    "deep-learning-debugging",
+    "huggingface",
+    "fine-tuning",
+    "feature-extraction",
+    "training-monitoring",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+
+# Version is read from ``src/defaultplusplus/_version.py`` so there is
+# a single source of truth.
+dynamic = ["version"]
+
+# Required to use the package's runtime feature extractor and
+# diagnostic model.
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.4",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+    "joblib>=1.3",
+    "transformers>=4.30",
+]
+
+[project.optional-dependencies]
+# Pulled in when users wire DEFault++ into a HuggingFace ``Trainer`` or
+# load HF datasets.
+hf = [
+    "accelerate>=1.1.0",
+    "datasets>=2.14",
+]
+# Plotting + analysis used by the experiment driver and ablation
+# scripts. Not needed for the runtime ``FeatureExtractor`` API.
+viz = [
+    "matplotlib>=3.7",
+    "seaborn>=0.13",
+    "rich>=13.0",
+]
+# Statistics used by the developer-study analysis.
+experiments = [
+    "statsmodels>=0.14",
+]
+# Development workflow.
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    # Python 3.11 ships ``tomllib`` in the standard library; on 3.10 we
+    # fall back to ``tomli``, which is its identical-API upstream.
+    "tomli>=2.0; python_version < '3.11'",
+]
+# Everything needed to run the experiments.
+all = [
+    "defaultplusplus[hf,viz,experiments]",
+]
+
+[project.urls]
+Repository = "https://github.com/SigmaJahan/DEFaultpp"
+
+[project.scripts]
+defaultpp-benchmark = "defaultplusplus.benchmark.cli:main"
+
+# ── setuptools configuration ─────────────────────────────────────────────
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { attr = "defaultplusplus._version.__version__" }
+
+[tool.setuptools.packages.find]
+where   = ["src"]
+include = ["defaultplusplus*"]
+
+[tool.setuptools.package-data]
+defaultplusplus = ["py.typed"]
+
+# ── Tooling ──────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length    = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
