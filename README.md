@@ -1,6 +1,13 @@
 # DEFault++
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![arXiv](https://img.shields.io/badge/arXiv-2604.28118-b31b1b.svg)](https://arxiv.org/abs/2604.28118)
+
+Replication package for the paper **Hierarchical Fault Detection and Diagnosis
+for Transformer Architectures** by Sigma Jahan, Saurabhsingh Rajput, Tushar
+Sharma and Mohammad Masudur Rahman. The paper is under review at ACM
+Transactions on Software Engineering and Methodology (TOSEM). The preprint is
+[arXiv:2604.28118](https://arxiv.org/abs/2604.28118).
 
 DEFault++ detects and diagnoses faults in transformer programs. It reads the
 component-level measurements of one fine-tuning run and answers three
@@ -16,6 +23,19 @@ questions in order.
   <img src="docs/figures/fig_technique_overview.png" width="90%"
        alt="DEFault++ takes runtime measurements from a transformer program, encodes them by feature group, passes messages over the Fault Propagation Graph, then runs fault detection, fault categorization and prototype-based root-cause diagnosis.">
 </p>
+
+## Headline results
+
+- DEFault-bench holds 5,556 labeled runs from mutation testing across seven
+  models, nine tasks, and both encoder and decoder architectures.
+- DEFault++ improves fault detection over four prior techniques, with an F1
+  between 0.826 and 0.909.
+- In a developer study with 21 participants, DEFault++ raised repair accuracy
+  from 57.1% to 83.3%.
+
+All numbers above are the values reported in the paper.
+
+## Repository layout
 
 | Folder | Contents |
 | --- | --- |
@@ -159,7 +179,17 @@ margins give the supporting feature groups.
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff).
+```bibtex
+@article{jahan2026defaultpp,
+  title   = {Hierarchical Fault Detection and Diagnosis for Transformer Architectures},
+  author  = {Jahan, Sigma and Rajput, Saurabhsingh and Sharma, Tushar and Rahman, Mohammad Masudur},
+  journal = {arXiv preprint arXiv:2604.28118},
+  year    = {2026},
+  note    = {Under review at ACM Transactions on Software Engineering and Methodology}
+}
+```
+
+The same metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## License
 

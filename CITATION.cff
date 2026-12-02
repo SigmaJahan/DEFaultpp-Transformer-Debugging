@@ -13,10 +13,25 @@ authors:
 type: software
 version: "1.0.0"
 license: Apache-2.0
-repository-code: "https://github.com/SigmaJahan/DEFaultpp"
+repository-code: "https://github.com/SigmaJahan/DEFaultpp-Transformer-Debugging"
 keywords:
   - transformer
   - fault diagnosis
   - fault detection
   - mutation testing
   - deep learning debugging
+preferred-citation:
+  type: article
+  title: "Hierarchical Fault Detection and Diagnosis for Transformer Architectures"
+  authors:
+    - family-names: Jahan
+      given-names: Sigma
+    - family-names: Rajput
+      given-names: Saurabhsingh
+    - family-names: Sharma
+      given-names: Tushar
+    - family-names: Rahman
+      given-names: Mohammad Masudur
+  journal: "arXiv preprint arXiv:2604.28118"
+  year: 2026
+  url: "https://arxiv.org/abs/2604.28118"
